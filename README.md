@@ -11,7 +11,7 @@
   <a href="https://github.com/himanshu5trpth/too-many-agents/actions/workflows/ci.yml"><img src="https://github.com/himanshu5trpth/too-many-agents/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
 </p>
 
-Too Many Agents (`/tma`, terminal command `tma`) is a vendor-neutral terminal control plane and distributed neurosymbolic world model for orchestrating heterogeneous AI agents. Connect cloud model APIs, local Ollama runtimes, CLI harnesses (Claude Code, Codex, Antigravity, Goose, Cursor), hosted persistent agents (Manus, Grok, A2A v1.0), deterministic Python verifiers, and human approvers into one project team synchronized over a canonical `project.jsonld` state document.
+Too Many Agents (`/tma`, terminal command `tma`) is a vendor-neutral terminal control plane for orchestrating heterogeneous AI agents with a shared neurosymbolic world model. Connect cloud model APIs, local Ollama runtimes, CLI harnesses (Claude Code, Codex, Antigravity, Goose, Cursor), hosted persistent agents (Manus, Grok, A2A v1.0), deterministic Python verifiers, and human approvers into one project team.
 
 ## Why it matters and who benefits
 
@@ -23,6 +23,8 @@ Teams rarely lose control of AI workflows because models write weak prose. Work 
 - **Students and everyday users** learn and run real multi-agent workflows offline on Python 3.11+ with zero mandatory third-party packages and zero required API keys.
 
 ## How it works
+
+Agents can run in different environments, but Too Many Agents coordinates them through one engine and keeps the authoritative project state in SQLite. `project.jsonld` is an exported snapshot, not a file agents write to directly.
 
 ![Quick overview of Too Many Agents workflow](assets/overview.png)
 
@@ -169,9 +171,9 @@ Core tables (`projects`, `agents`, `tasks`, `artifacts`, `claims`, `hyperedges`,
 4. **Neurosymbolic world model and belief revision (`src/tma/world_model.py`, `src/tma/storage.py`)**: SQLite WAL stores append-only events, content-addressed SHA-256 artifact blobs (`objects/sha256/`), bi-temporal claims, and role-typed $n$-ary hyperedges. Jøsang Subjective Logic opinions `(b, d, u, a)` apply model-family correlation discounting so two profiles on the same base LLM never double-count evidence. Conflict mass $\kappa > 0.25$ marks a claim `CONTESTED`, and de Kleer `ATMS` propagates `STALE` status to every downstream draft grounded in the retracted assumption.
 5. **Pre-execution simulation and isolated execution (`src/tma/world_model.py`, `src/tma/adapters.py`)**: Before spending API budget, `counterfactual_do_assign()` runs paired-seed Monte Carlo rollouts ($N = 64$) over decayed Beta-Binomial agent posteriors to compare pass probability, p95 latency, and cost across candidate agents. Local workers execute inside Tier-1 Win32 Job Objects / POSIX process-group sandboxes (`run_isolated_worker`), and `export_jsonld_snapshot()` emits deterministic `jcs-sorted-sha256` snapshots with `RedactedStub` entries for nodes above the caller's clearance.
 
-## Distributed Neurosymbolic World Model
+## Shared Neurosymbolic World Model
 
-![Figure 3: Circular roundtable architecture of the Distributed Agent World Model](assets/world-model-roundtable.png)
+![Figure 3: Agents and verifiers around a shared world model](assets/world-model-roundtable.png)
 
 At logical revision $t$, the engine maintains the 7-tuple state $\mathcal{M}_t = \langle \mathcal{G}_t, \mathcal{H}_t, \mathcal{B}_t, \mathcal{T}_t, \mathcal{C}, \Pi_t, \mathcal{E}_t \rangle$: bi-temporal knowledge graph, role-typed hypergraph, Subjective Logic beliefs, ATMS justification environments, 3-valued symbolic constraints, Beta-Binomial agent capability posteriors, and content-addressed evidence vault. Neural agents propose plans and candidate claims; only verified events advance $\mathcal{M}_t$ via the deterministic reducer.
 
