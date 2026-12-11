@@ -24,8 +24,6 @@ Teams rarely lose control of AI workflows because models write weak prose. Work 
 
 ## How it works
 
-Agents can run in different environments, but Too Many Agents coordinates them through one engine and keeps the authoritative project state in SQLite. `project.jsonld` is an exported snapshot, not a file agents write to directly.
-
 ![Quick overview of Too Many Agents workflow](assets/overview.png)
 
 ## See it run
@@ -172,6 +170,9 @@ Core tables (`projects`, `agents`, `tasks`, `artifacts`, `claims`, `hyperedges`,
 5. **Pre-execution simulation and isolated execution (`src/tma/world_model.py`, `src/tma/adapters.py`)**: Before spending API budget, `counterfactual_do_assign()` runs paired-seed Monte Carlo rollouts ($N = 64$) over decayed Beta-Binomial agent posteriors to compare pass probability, p95 latency, and cost across candidate agents. Local workers execute inside Tier-1 Win32 Job Objects / POSIX process-group sandboxes (`run_isolated_worker`), and `export_jsonld_snapshot()` emits deterministic `jcs-sorted-sha256` snapshots with `RedactedStub` entries for nodes above the caller's clearance.
 
 ## Shared Neurosymbolic World Model
+
+> [!NOTE]
+> Agent execution can be distributed across local machines and cloud services, but coordination and project state are centralized. Agents do their work in their own environments and report results back to Too Many Agents. The engine checks those results and records accepted updates in SQLite, the source of truth for the shared world model. `project.jsonld` is an exported snapshot of that state, not a file that agents update directly. In short, the work can be distributed, but the world model is shared and centrally maintained.
 
 ![Figure 3: Agents and verifiers around a shared world model](assets/world-model-roundtable.png)
 
