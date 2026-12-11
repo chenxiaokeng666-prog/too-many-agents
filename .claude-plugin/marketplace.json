@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "too-many-agents-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Install Too Many Agents directly from GitHub.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "too-many-agents",
+      "source": "./",
+      "description": "Vendor-neutral terminal control plane and distributed neurosymbolic world model for orchestrating heterogeneous AI agents over one synchronized project.jsonld state."
+    }
+  ]
+}

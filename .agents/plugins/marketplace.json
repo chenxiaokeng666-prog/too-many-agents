@@ -1,0 +1,13 @@
+{
+  "name": "too-many-agents-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "too-many-agents",
+      "source": "./",
+      "description": "Vendor-neutral terminal control plane and distributed neurosymbolic world model for orchestrating heterogeneous AI agents over one synchronized project.jsonld state."
+    }
+  ]
+}

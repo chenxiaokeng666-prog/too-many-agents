@@ -1,0 +1,18 @@
+{
+  "name": "too-many-agents",
+  "displayName": "Too Many Agents",
+  "version": "0.1.0",
+  "description": "Vendor-neutral terminal control plane and distributed neurosymbolic world model for orchestrating heterogeneous AI agents over one synchronized project.jsonld state.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "homepage": "https://github.com/himanshu5trpth/too-many-agents",
+  "repository": "https://github.com/himanshu5trpth/too-many-agents",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run /tma demo to execute the multi-domain clinical-launch workflow with ATMS belief revision, Subjective Logic conflict detection, and CaMeL IFC gates",
+    "Run /tma doctor to probe local Ollama, Python verifiers, and installed agent CLIs without reading credentials",
+    "Export a clearance-scoped project.jsonld snapshot and simulate a Pearl do() counterfactual agent swap"
+  ]
+}

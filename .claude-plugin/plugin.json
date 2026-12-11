@@ -1,0 +1,21 @@
+{
+  "name": "too-many-agents",
+  "version": "0.1.0",
+  "description": "Vendor-neutral terminal control plane and distributed neurosymbolic world model for orchestrating heterogeneous AI agents over one synchronized project.jsonld state.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "repository": "https://github.com/himanshu5trpth/too-many-agents",
+  "license": "MIT",
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "agent-orchestration",
+    "neurosymbolic",
+    "world-model",
+    "mcp",
+    "a2a",
+    "json-ld",
+    "tma"
+  ]
+}

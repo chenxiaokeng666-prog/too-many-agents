@@ -1,0 +1,93 @@
+$ tma --version
+too-many-agents 0.1.0
+
+$ tma doctor
+Too Many Agents (`tma` v0.1.0) — Agent HR Readiness Check
+----------------------------------------------------------------------------
+  VERIFIED_LOCAL     python-worker   Class 5: Deterministic   Python 3.11.18
+  VERIFIED_LOCAL     sim-fake        Class 5: Deterministic   Zero-key built-in multi-agent engine
+  INSTALLED_STOPPED  ollama          Class 2: Local Runtime   Warning: could not connect to a running Ollama instance
+  INSTALLED_UNPROBED claude          Class 3: CLI Harness     2.1.332 (Claude Code)
+  NOT_INSTALLED      codex           Class 3: CLI Harness     Not on PATH
+  INSTALLED_UNPROBED agy             Class 3: CLI Harness     1.5.20
+  NOT_INSTALLED      gemini          Class 3: CLI Harness     Not on PATH
+  NOT_INSTALLED      grok            Class 3: CLI Harness     Not on PATH
+  NOT_INSTALLED      cursor-agent    Class 3: CLI Harness     Not on PATH
+  NOT_INSTALLED      copilot         Class 3: CLI Harness     Not on PATH
+  NOT_INSTALLED      goose           Class 3: CLI Harness     Not on PATH
+  VERIFIED_LOCAL     git             Connector: VCS           git version 2.55.0.windows.5
+----------------------------------------------------------------------------
+Note: INSTALLED_UNPROBED means binary detected only; no credentials were read.
+
+$ tma demo --no-color
+=== TOO MANY AGENTS (`tma` v0.1.0) — AGENT BOARDROOM ===
+Project: clinical-launch | rev=15 | events=29 | digest=sha256:3d5b6ab58beac9
+
++-- [1] AGENT ROUNDTABLE TOPOLOGY ---------------------------------------------+
+|   [Perplexity: PUBLIC]      [Claude: COORD]       [Codex: INTERNAL]          |
+|              \                    |                     /                    |
+|               v                   v                    v                     |
+|      +-----------------------------------------------------------+           |
+|      |  CENTRAL SYMBOLIC WORLD MODEL (project.jsonld + ATMS)     |           |
+|      |  Subjective Logic | IFC Gate | WFG Deadlock | Verifier    |           |
+|      +-----------------------------------------------------------+           |
+|               ^                   ^                    ^                     |
+|              /                    |                     \                    |
+|   [Ollama: RESTRICTED]    [Py-Repro: NON-LLM]    [Human: APPROVER]           |
++------------------------------------------------------------------------------+
+
+[2] EXECUTION DAG (RESEARCH + CODE + SOCIAL)
+  [VERIFIED] adjudicate-claims  -> claude          | Conflict kappa=0.5714; ATMS marked ['A_lit_claim_004', 'draft_social_v1', 'publish_v1'] STALE; adopted +0.018
+  [VERIFIED] code-audit         -> claude          | Located parser off-by-one bug in split loader
+  [VERIFIED] lit-search         -> perplexity      | Extracted public AUROC claim (+0.04) with source span
+  [VERIFIED] patch-code         -> codex           | Patched parser inside isolated worktree (attempt 2 after critique)
+  [VERIFIED] publish-gate       -> human-approver  | Approved digest sha256:ceb9879fa1ad9f96; sandbox publish receipt recorded
+  [VERIFIED] run-pytest         -> py-repro        | Verified 12/12 tests passed; delta_auroc=0.018
+
+[3] NEUROSYMBOLIC WORLD MODEL & PRE-EXECUTION COUNTERFACTUALS
+  Pearl do() Swap (patch-code): codex=75% ($0.24) vs ollama=56% ($0.00 local)
+  Subjective Logic Conflict:    kappa=0.5714 (>0.25 -> CONTESTED)
+  de Kleer ATMS Retraction:     invalidated=['A_lit_claim_004', 'draft_social_v1', 'publish_v1'] | draft_v2_supported=True
+  Active Knowledge Gap (VoI):   gap-external-license VoI=3.5 (u=1.00)
+
+[4] RECEIPTS OR IT DIDN'T HAPPEN (SECURITY & GOVERNANCE GATES)
+  [BLOCKED]  CaMeL IFC R02:      DENIED [R02/IFC]: INTERNAL data cannot flow to PUBLIC destination
+  [BLOCKED]  WFG Deadlock:       Runtime deadlock cycle detected: lit-search -> patch-code -> lit-search
+  [BLOCKED]  MCP Rug-Pull Pin:   QUARANTINED_RUG_PULL
+  [REDACTED] Public JSON-LD:     11 internal/restricted nodes hidden as RedactedStub
+  [APPROVED] Human Digest Gate:  sha256:ceb9879fa1ad9f96 (MCP URL Elicitation)
+
+$ tma demo --format html --output control-dossier.html
+Wrote output to C:\Users\himan\PycharmProjects\Here I make my Skills\too-many-agents\too-many-agents\assets\control-dossier.html
+
+$ tma replay clinical-launch
+Timeline replay for 'clinical-launch' (29 events):
+  seq=01 2026-12-11T00:51:19Z ProjectCreated (operator)
+  seq=02 2026-12-11T00:51:19Z AgentRegistered (operator)
+  seq=03 2026-12-11T00:51:19Z AgentRegistered (operator)
+  seq=04 2026-12-11T00:51:19Z AgentRegistered (operator)
+  seq=05 2026-12-11T00:51:19Z AgentRegistered (operator)
+  seq=06 2026-12-11T00:51:19Z AgentRegistered (operator)
+  seq=07 2026-12-11T00:51:19Z AgentRegistered (operator)
+  seq=08 2026-12-11T00:51:19Z CoordinatorChanged (operator)
+  seq=09 2026-12-11T00:51:19Z CoordinatorChanged (operator)
+  seq=10 2026-12-11T00:51:19Z TaskPlanned (claude)
+  seq=11 2026-12-11T00:51:19Z TaskPlanned (claude)
+  seq=12 2026-12-11T00:51:19Z TaskPlanned (claude)
+  seq=13 2026-12-11T00:51:19Z TaskPlanned (claude)
+  seq=14 2026-12-11T00:51:19Z TaskPlanned (claude)
+  seq=15 2026-12-11T00:51:19Z TaskPlanned (claude)
+  seq=16 2026-12-11T00:51:19Z ArtifactRecorded (py-repro)
+  seq=17 2026-12-11T00:51:19Z ArtifactRecorded (ollama)
+  seq=18 2026-12-11T00:51:19Z ClaimUpdated (world-model)
+  seq=19 2026-12-11T00:51:19Z ClaimUpdated (world-model)
+  seq=20 2026-12-11T00:51:19Z ClaimUpdated (world-model)
+  seq=21 2026-12-11T00:51:19Z HyperedgeRecorded (world-model)
+  seq=22 2026-12-11T00:51:19Z ApprovalPending (engine)
+  seq=23 2026-12-11T00:51:19Z ApprovalApproved (human-approver)
+  seq=24 2026-12-11T00:51:19Z TaskSucceeded (claude)
+  seq=25 2026-12-11T00:51:19Z TaskSucceeded (claude)
+  seq=26 2026-12-11T00:51:19Z TaskSucceeded (claude)
+  seq=27 2026-12-11T00:51:19Z TaskSucceeded (claude)
+  seq=28 2026-12-11T00:51:19Z TaskSucceeded (claude)
+  seq=29 2026-12-11T00:51:19Z TaskSucceeded (claude)

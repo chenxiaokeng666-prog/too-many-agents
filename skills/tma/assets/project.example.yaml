@@ -1,0 +1,49 @@
+# Example project.yaml for Too Many Agents (zero credentials stored here)
+version: 1
+project:
+  id: clinical-launch
+  name: Clinical Benchmark Replication & Launch
+  workspace: ./workspace
+  classification: INTERNAL
+team:
+  coordinator: claude
+  delegation_mode: assisted
+  agents:
+    - id: claude
+      class: cli_harness
+      provider: anthropic
+      clearance: INTERNAL
+      capabilities: [plan, code.review, aggregate]
+    - id: codex
+      class: cli_harness
+      provider: openai
+      clearance: INTERNAL
+      capabilities: [code.edit, delegate]
+    - id: perplexity
+      class: model_api
+      provider: perplexity
+      clearance: PUBLIC
+      capabilities: [read_web, cite]
+    - id: ollama
+      class: local_runtime
+      provider: ollama
+      clearance: RESTRICTED
+      capabilities: [local.summarize, code.edit]
+    - id: py-repro
+      class: deterministic_worker
+      provider: local-python
+      clearance: RESTRICTED
+      capabilities: [verify.pytest, compute.metrics]
+policy:
+  max_delegation_depth: 2
+  max_parallel: 3
+  resource_envelope:
+    microusd_cap: 1500000
+    wall_seconds_cap: 300
+    max_turns: 12
+  external_write: approval_required
+  allow_private_to_cloud_fallback: false
+  data_routes:
+    PUBLIC: [perplexity, claude, codex, ollama, py-repro]
+    INTERNAL: [claude, codex, ollama, py-repro]
+    RESTRICTED: [ollama, py-repro]
